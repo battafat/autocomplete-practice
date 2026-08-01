@@ -1,0 +1,102 @@
+<!-- how do I remember this? -->
+<!DOCTYPE html>
+
+<html lang="en"></html>
+
+<head>
+    <!-- set mobile viewport settings. (looked up standard syntax.) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- set utf-8 -->
+    <meta charset="UTF-8"> <!--(looked this up.) -->
+</head>
+<!-- body -->
+<body>
+    <!-- div controls -->
+
+    <div id="controls">
+        <input id="originBox" placeholder="enter origin">
+        <div id="suggestionsDiv" class="suggestionDiv"></div>
+    </div>
+    <!-- src module JavaScript -->
+    <script>
+        const cities = [
+            "denver", 
+            "prague",
+            "chicago",
+            "cairo"
+        ];
+        console.log("these are the cities: ", cities);
+        function matchCities(query){
+        //this function should return a list of the cities that match query
+            //guard clause in case the query is ""
+            if (!query){
+                return [];
+            }
+            let results = [];
+            for (let x = 0; x < cities.length; x++){
+                const city = cities[x];
+                console.log("city: ", city);
+                const segment = city.slice(0, query.length);
+                console.log("segment: ", segment);
+                const lowercaseQuery = query.toLowerCase();
+                console.log("show me lowercase query: ", lowercaseQuery);
+                if (segment != lowercaseQuery){
+                    continue;
+                }
+                else{
+                    results.push(city);
+                    console.log("results: ", results);
+                }
+            }
+            return results;
+        }
+        // const showMe = matchCities("d");
+        // console.log("show me if matchCities works: ", showMe);
+
+        function userInput(inputBox, suggestionsDiv){
+            inputBox.addEventListener("input", (event) => {
+                suggestionsDiv.innerHTML = "";
+            const suggestions = matchCities(inputBox.value);
+            configureSuggestions(suggestions, suggestionsDiv, inputBox);
+            console.log("suggestions: ", suggestions);
+            
+        });
+        }
+        
+        function configureSuggestions(suggestions, suggestionsDiv, inputBox){
+            console.log("suggestions in configureSuggestions: ", suggestions);
+            suggestions.forEach((element) => {
+                const div = document.createElement("div");
+                div.className = "suggestionDiv";
+                div.textContent = element;
+                console.log("element: ", element);
+                suggestionsDiv.appendChild(div);
+                div.onclick = () => {
+                    inputBox.value = div.textContent;
+                    suggestionsDiv.innerHTML = "";
+                }
+            });
+        }
+        // function runPage(suggestionsDiv, inputBox){
+        //     const suggestions = userInput(inputBox);
+        //     configureSuggestions(suggestions, suggestionsDiv);
+        // }
+        // runPage(
+        //     document.getElementById("suggestionsDiv"), 
+        //     document.getElementById("originBox")
+        // );
+        userInput(
+            document.getElementById("originBox"),
+            document.getElementById("suggestionsDiv")
+        );
+     </script>
+     <style>
+        .suggestionDiv{
+            background-color: lightblue;
+            color:red;
+            height: 20px;
+            
+        }
+     </style>
+</body>
+
